@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Future Citation Predictor</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 40px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      color: #2c3e50;
+    }
+
+    h3 {
+      text-align: center;
+      color: #27ae60;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    textarea, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: vertical;
+    }
+
+    input[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: #6c757d;
+    }
+
+    .thanks {
+      margin-top: 30px;
+      text-align: center;
+      font-style: italic;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔮 Future Citation Predictor</h1>
+
+    <form method="POST">
+      <label>📌 Paper Title:</label>
+      <textarea name="title" rows="2" required placeholder="Enter the paper title here..."></textarea>
+
+      <label>📝 Abstract:</label>
+      <textarea name="abstract" rows="8" required placeholder="Paste the abstract here..."></textarea>
+
+      <label>📅 Year of Publication:</label>
+      <input type="number" name="year" required min="1987" max="2024">
+
+      <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+      <h3>{{ prediction }}</h3>
+    {% endif %}
+
+    
+
+    <footer>
+      &copy; {{ 2025 }} NeurIPS Citation Project
+    </footer>
+  </div>
+
+</body>
+</html>
